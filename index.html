@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Music Industry">
+  <meta name="description" content="Music Industry: The Career Simulator">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Music Industry — The Career Simulator</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-glow"></div>
+      <div class="brand-mark">MI<span>✦</span></div>
+      <p class="eyebrow">THE CAREER SIMULATOR</p>
+      <h1>MUSIC<br><span>INDUSTRY</span></h1>
+      <p class="welcome-copy">De desconocido a leyenda. Tu carrera, tus decisiones, tu legado.</p>
+      <button class="btn btn-primary btn-large" id="startBtn">Comenzar carrera <span>→</span></button>
+      <p class="microcopy">Simulación ficticia · Partida guardada en este dispositivo</p>
+    </section>
+
+    <section id="creator" class="creator-screen hidden">
+      <header class="simple-header"><button class="icon-btn" id="backWelcome" aria-label="Volver">←</button><div><p class="eyebrow">NUEVA PARTIDA</p><h2>Crea tu identidad</h2></div><span class="step-count">01 / 02</span></header>
+      <div class="creator-preview">
+        <div class="avatar" id="avatarPreview"><span id="avatarInitials">MI</span><i>✦</i></div>
+        <div><p class="eyebrow">TU ARTISTA</p><h3 id="previewName">Nuevo artista</h3><p class="muted" id="previewMeta">Chile · Reggaetón</p></div>
+      </div>
+      <form id="characterForm" class="form-stack">
+        <label>Nombre real<input name="realName" placeholder="Tu nombre" required maxlength="30"></label>
+        <label>Nombre artístico<input name="stageName" placeholder="¿Cómo te conocerá el mundo?" required maxlength="24"></label>
+        <div class="form-grid">
+          <label>Edad<input name="age" type="number" min="16" max="70" value="20" required></label>
+          <label>Nacionalidad<select name="country"><option>Chile</option><option>Argentina</option><option>Colombia</option><option>Puerto Rico</option><option>México</option><option>España</option><option>Estados Unidos</option><option>Otro</option></select></label>
+        </div>
+        <label>Ciudad de origen<input name="city" placeholder="Ej. Santiago" value="Santiago"></label>
+        <label>Género principal<select name="genre"><option>Reggaetón</option><option>Trap</option><option>Drill</option><option>Rap</option><option>R&B</option><option>Pop</option><option>Urbano latino</option><option>Regional</option></select></label>
+        <label>Color representativo<select name="color"><option value="#36a3ff">Azul eléctrico</option><option value="#a78bfa">Violeta</option><option value="#22c55e">Verde</option><option value="#fb7185">Rosa</option><option value="#f59e0b">Dorado</option></select></label>
+        <fieldset><legend>Elige tu camino</legend><div class="career-options">
+          <label class="career-option"><input type="radio" name="career" value="Productor" checked><span class="career-icon">🎛️</span><b>Productor</b><small>Beats, estudios y créditos</small></label>
+          <label class="career-option"><input type="radio" name="career" value="Cantante"><span class="career-icon">🎤</span><b>Cantante</b><small>Canciones, álbumes y shows</small></label>
+          <label class="career-option"><input type="radio" name="career" value="Compositor"><span class="career-icon">✍️</span><b>Compositor</b><small>Letras, melodías y regalías</small></label>
+        </div></fieldset>
+        <button class="btn btn-primary btn-large" type="submit">Entrar a la industria <span>→</span></button>
+      </form>
+    </section>
+
+    <section id="game" class="game-screen hidden">
+      <header class="topbar"><div class="top-brand"><div class="mini-logo">MI</div><div><b>MUSIC INDUSTRY</b><small>CAREER SIMULATOR</small></div></div><div class="top-date"><span id="dateLabel">Día 1 · Enero 2026</span><b id="weatherLabel">● EN ASCENSO</b></div></header>
+      <main class="main-content">
+        <section class="dashboard-view active" data-view="home">
+          <div class="greeting"><div><p class="eyebrow" id="careerLabel">PRODUCTOR MUSICAL</p><h1>Hola, <span id="helloName">Artista</span>.</h1><p class="muted">La industria no espera. ¿Qué harás hoy?</p></div><div class="avatar small-avatar" id="smallAvatar">MI</div></div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>💵 Saldo</span><strong id="moneyStat">$500.000</strong><small>Pesos chilenos</small></article>
+            <article class="stat-card"><span>⚡ Energía</span><strong id="energyStat">100 / 100</strong><div class="progress"><i id="energyBar"></i></div></article>
+            <article class="stat-card"><span>👥 Seguidores</span><strong id="fansStat">120</strong><small id="fansChange">Comienza tu comunidad</small></article>
+            <article class="stat-card"><span>⭐ Reputación</span><strong id="repStat">5 / 100</strong><small>En la industria</small></article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">CENTRO DE OPERACIONES</p><h2>Tu próximo movimiento</h2></div><span class="live-pill">● EN VIVO</span></div>
+          <div id="careerActions" class="action-grid"></div>
+          <div class="section-heading"><div><p class="eyebrow">LO QUE ESTÁ PASANDO</p><h2>Actualidad musical</h2></div><button class="text-btn" data-nav="news">Ver todo</button></div>
+          <div id="newsPreview" class="news-list"></div>
+        </section>
+
+        <section class="dashboard-view" data-view="career">
+          <div class="page-heading"><p class="eyebrow">DESARROLLO PROFESIONAL</p><h1>Mi carrera</h1><p class="muted">Construye tu catálogo y mejora tu posición.</p></div>
+          <div class="profile-card"><div class="avatar" id="profileAvatar">MI</div><div><h2 id="profileStage">Artista</h2><p id="profileDetails" class="muted"></p><span class="tag" id="profileCareer">Productor</span></div></div>
+          <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="catalogTitle">Mis producciones</h2></div><span class="count-tag" id="catalogCount">0</span></div>
+          <div id="catalogList" class="catalog-list"></div>
+          <div class="section-heading"><div><p class="eyebrow">PROGRESO</p><h2>Habilidades</h2></div></div>
+          <div id="skillsList" class="skills-list"></div>
+        </section>
+
+        <section class="dashboard-view" data-view="industry">
+          <div class="page-heading"><p class="eyebrow">MERCADO GLOBAL</p><h1>La industria</h1><p class="muted">Artistas y lanzamientos de este universo ficticio.</p></div>
+          <div class="market-banner"><span>🌎</span><div><b>Mercado musical activo</b><small>Los artistas publican y compiten mientras el tiempo avanza.</small></div></div>
+          <div class="section-heading"><div><p class="eyebrow">CHILE Y EL MUNDO</p><h2>Artistas destacados</h2></div></div>
+          <div id="artistList" class="artist-list"></div>
+          <div class="section-heading"><div><p class="eyebrow">RANKING SEMANAL</p><h2>Top canciones</h2></div></div>
+          <div id="chartList" class="chart-list"></div>
+        </section>
+
+        <section class="dashboard-view" data-view="phone">
+          <div class="page-heading"><p class="eyebrow">DISPOSITIVO PERSONAL</p><h1>Tu teléfono</h1><p class="muted">Conéctate con el mundo musical.</p></div>
+          <div class="phone-grid">
+            <button class="phone-app spotify" data-app="Spotify"><span>◉</span><b>Spotify</b><small>Streaming & charts</small></button>
+            <button class="phone-app instagram" data-app="Instagram"><span>◎</span><b>Instagram</b><small>Comunidad</small></button>
+            <button class="phone-app tiktok" data-app="TikTok"><span>♪</span><b>TikTok</b><small>Tendencias</small></button>
+            <button class="phone-app youtube" data-app="YouTube"><span>▶</span><b>YouTube</b><small>Videoclips</small></button>
+            <button class="phone-app mail" data-app="Mensajes"><span>✉</span><b>Mensajes</b><small>Oportunidades</small></button>
+            <button class="phone-app billboard" data-app="Billboard"><span>▥</span><b>Billboard</b><small>Rankings</small></button>
+          </div>
+          <div id="phoneContent" class="phone-content"><p class="muted">Selecciona una aplicación para consultar sus novedades.</p></div>
+        </section>
+
+        <section class="dashboard-view" data-view="finance">
+          <div class="page-heading"><p class="eyebrow">ADMINISTRACIÓN</p><h1>Finanzas</h1><p class="muted">Cada decisión tiene un costo. Administra tu carrera.</p></div>
+          <div class="finance-total"><span>Dinero disponible</span><strong id="financeMoney">$500.000</strong><small>CLP · Patrimonio estimado</small></div>
+          <div class="stat-grid two"><article class="stat-card"><span>↗ Ingresos totales</span><strong id="incomeStat">$0</strong></article><article class="stat-card"><span>↘ Gastos totales</span><strong id="expenseStat">$0</strong></article></div>
+          <div class="section-heading"><div><p class="eyebrow">MOVIMIENTOS</p><h2>Historial</h2></div></div><div id="transactions" class="transaction-list"></div>
+        </section>
+
+        <section class="dashboard-view" data-view="news">
+          <div class="page-heading"><p class="eyebrow">ÚLTIMA HORA</p><h1>Actualidad</h1><p class="muted">Noticias generadas por los acontecimientos de la simulación.</p></div><div id="allNews" class="news-list"></div>
+        </section>
+      </main>
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="home"><span>⌂</span><small>Inicio</small></button>
+        <button class="nav-item" data-nav="career"><span>♫</span><small>Carrera</small></button>
+        <button class="nav-item" data-nav="industry"><span>◎</span><small>Industria</small></button>
+        <button class="nav-item" data-nav="phone"><span>▣</span><small>Teléfono</small></button>
+        <button class="nav-item" data-nav="finance"><span>＄</span><small>Finanzas</small></button>
+      </nav>
+      <div class="time-controls"><span>AVANZAR TIEMPO</span><button data-days="1">+1 día</button><button data-days="7">+1 semana</button><button id="saveBtn">Guardar</button></div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="modalBody"></div></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
